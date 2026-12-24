@@ -1,0 +1,49 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>{% block title %}CampusCare{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'complaints/style.css' %}" />
+  </head>
+
+  <body>
+    <div class="app-container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="brand">
+          <h2>CampusCare</h2>
+          <p>Student Portal</p>
+        </div>
+
+        <nav class="navigation">
+          <a href="/">Dashboard</a>
+          <a href="#">Submit Complaint</a>
+          <a href="#">My Complaints</a>
+          <a href="#">My Profile</a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <p>Student Support</p>
+          <small>Need help? Contact support.</small>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <header class="topbar">
+          <span>Institution Complaint Management</span>
+          <span>Student Account</span>
+        </header>
+
+        <section class="page-content">
+          {% block content %} {% endblock %}
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
