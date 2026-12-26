@@ -36,4 +36,21 @@ app.get("/api/db-test", async (req, res) => {
     }
 });
 
+app.get('/api/departments', async (req, res) => {
+    try {
+        const result = await pool.query(
+            'SELECT * FROM departments ORDER BY id'
+        );
+
+        res.json(result.rows);
+
+    } catch (error) {
+        console.error(error);
+
+        res.status(500).json({
+            message: 'Could not fetch departments'
+        });
+    }
+});
+
 module.exports = app;
